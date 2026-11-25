@@ -1,102 +1,61 @@
-<?php
-    // Conexão com o BD
-    require_once __DIR__ . "/config/conexao.php";
-
-    $sql = "SELECT p.id, p.nome AS produto, p.preco, p.quantidade, c.nome AS categoria
-            FROM tbl_produtos p
-            INNER JOIN tbl_categorias c
-                ON p.id_categoria = c.id";
-
-    $result = mysqli_query($conn, $sql);
-?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listagem de produtos</title>
-
+    <title>ETEC - Sistema de Vendas (Início)</title>
     <style>
-        /* Estilização Moderna para a Tabela */
-        .tabela-produtos {
-            width: 80%;
-            margin: 30px auto;
-            border-collapse: collapse;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            background-color: #ffffff;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            overflow: hidden; /* Garante que o border-radius afete as bordas da tabela */
-        }
-
-        .tabela-produtos th {
-            background-color: #2c3e50;
-            color: #ffffff;
-            text-align: left;
-            padding: 12px 16px;
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f6f9; }
+        .container { max-width: 700px; margin: auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; }
+        
+        /* Estilo do botão que leva para a página de relatórios */
+        .btn-relatorios {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
             font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            border-radius: 5px;
+            margin-bottom: 20px;
         }
+        .btn-relatorios:hover { background-color: #218838; }
 
-        .tabela-produtos td {
-            padding: 12px 16px;
-            color: #333333;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        /* Efeito Zebrado nas linhas */
-        .tabela-produtos tr:nth-child(even) {
-            background-color: #f8f9fa;
-        }
-
-        /* Efeito Hover ao passar o mouse */
-        .tabela-produtos tr:hover {
-            background-color: #f1f4f8;
-            transition: background-color 0.2s ease;
-        }
-
-        /* Alinhamentos específicos (ex: Preço e Estoque à direita) */
-        .tabela-produtos td.col-preco,
-        .tabela-produtos th.col-preco,
-        .tabela-produtos td.col-estoque,
-        .tabela-produtos th.col-estoque {
-            text-align: right;
-        }
+        form { display: flex; flex-direction: column; gap: 10px; }
+        input, button { padding: 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #0056b3; }
     </style>
 </head>
 <body>
-    
-    <table class="tabela-produtos" align="center">
-        <tr>
-            <td>
-                ID
-            </td>
-            <td>
-                PRODUTO
-            </td>
-            <td>
-                PREÇO
-            </td>
-            <td>
-                ESTOQUE
-            </td>
-            <td>
-                CATEGORIA
-            </td>
-        </tr>
-        <?php foreach ($result as $row): ?>
-            <tr>
-                <td><?php echo $row["id"]; ?></td>
-                <td><?php echo $row["produto"]; ?></td>
-                <td><?php echo $row["preco"]; ?></td>
-                <td><?php echo $row["quantidade"]; ?></td>
-                <td><?php echo $row["categoria"]; ?></td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
+
+<div class="container">
+    <h1>Sistema de Vendas - ETEC</h1>
+    <p>Ambiente de laboratório para integração <strong>PHP + MySQL</strong>.</p>
+
+    <!-- BOTÃO DE NAVEGAÇÃO PARA A PÁGINA DE RELATÓRIOS -->
+    <a href="relatorio.php" class="btn-relatorios">📊 Acessar Página de Relatórios SQL</a>
+
+    <hr>
+
+    <!-- FORMULÁRIO SIMPLES DE CADASTRO (DML - INSERT) -->
+    <h2>Cadastrar Novo Produto</h2>
+    <form action="inserir.php" method="POST">
+        <label>Nome do Produto:</label>
+        <input type="text" name="nome" placeholder="Ex: Teclado Mecânico" required>
+
+        <label>Preço Unitário (R$):</label>
+        <input type="number" step="0.01" name="preco" placeholder="Ex: 150.00" required>
+
+        <label>Quantidade em Estoque:</label>
+        <input type="number" name="quant" placeholder="Ex: 20" required>
+
+        <label>Código da Categoria (ID):</label>
+        <input type="number" name="tbl_categoria_id" placeholder="Ex: 1" required>
+
+        <button type="submit">Salvar Produto no Banco</button>
+    </form>
+</div>
+
 </body>
 </html>
