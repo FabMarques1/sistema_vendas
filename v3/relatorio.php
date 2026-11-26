@@ -78,7 +78,7 @@ $sql6 = "SELECT
             preco AS 'valor', 
             quantidade AS 'estoque', 
             fn_estado_estoque(quantidade) AS 'situacao' 
-        FROM tbl_produto";
+        FROM tbl_produtos";
 $res6 = mysqli_query($conexao, $sql6);
 ?>
 
@@ -185,7 +185,7 @@ $res6 = mysqli_query($conexao, $sql6);
                     <td><?php echo $row['produto']; ?></td>
                     <td><strong><?php echo $row['categoria']; ?></strong></td>
                     <td>R$ <?php echo number_format($row['preco'], 2, ',', '.'); ?></td>
-                    <td><?php echo $row['quant']; ?> un.</td>
+                    <td><?php echo $row['quantidade']; ?> un.</td>
                 </tr>
             <?php } ?>
         </tbody>
@@ -211,7 +211,7 @@ $res6 = mysqli_query($conexao, $sql6);
                     <td>#<?php echo $row['num_pedido']; ?></td>
                     <td><?php echo $row['cliente']; ?></td>
                     <td><?php echo $row['vendedor']; ?></td>
-                    <td><?php echo $row['Status']; ?></td>
+                    <td><?php echo $row['situacao']; ?></td>
                 </tr>
             <?php } ?>
         </tbody>
@@ -282,7 +282,7 @@ $res6 = mysqli_query($conexao, $sql6);
             </tr>
         </thead>
         <tbody>
-            <?php while ($row = mysqli_fetch_assoc($res5)) { ?>
+            <?php while ($row = mysqli_fetch_assoc($res6)) { ?>
                 <tr>
                     <td><strong><?php echo $row['produto']; ?></strong></td>
                     <td><?php echo $row['valor']; ?></td>
